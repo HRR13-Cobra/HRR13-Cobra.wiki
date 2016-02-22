@@ -1,0 +1,83 @@
+* Create a trip under a user
+  
+  POST  /api/trips/create
+    {
+      "userId": "56c6b3e655570c8653465014",
+      "destination": "California",
+      "startDate": "02/22/2016"
+    }
+
+* Output
+  success: 201
+  failure: 404
+
+* Modify a trip
+
+  PUT /api/trips/modify
+  {
+    "userId": "56c6b3e655570c8653465014",
+    "destination": "California",
+    "startDate": "02/22/2016"
+  }
+
+* Output
+    success: 'modified' as a String
+    error: 'failed' as a String
+
+* Remove a trip
+  POST /api/trips/remove
+  {
+    "userId": "56c6b3e655570c8653465014",
+    "destination": "California",
+    "startDate": "02/22/2016"
+  }
+
+* Output
+    success: 'ok' as a String
+    error: 'failed' as a String
+
+
+* Get all trips
+  
+  GET /api/users/alltrips  
+* Output
+    200: array of trips
+
+* Signup
+  POST /api/users/signup
+  {
+    "username": "beachboys",
+    "password": "rollingstone"
+  }
+
+* Sign in
+  POST /api/users/signin
+    {
+      "username": "thebeatles",
+      "password": "rollingstone"
+    }
+
+* Output
+    success: 
+    {
+      "cookie": {
+        "cookie": {
+          "originalMaxAge": 300,
+         ...
+        }
+      },
+      "found": [
+        {
+          "_id": "56c6e5c98918df7658931588",
+         ...
+        },
+        {
+          ...
+        }
+      ]
+    }
+
+* Logout - Expect redirection to homepage
+    
+  GET api/users/logout
+ 
