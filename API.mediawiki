@@ -2,14 +2,13 @@
   
   POST  /api/trips/create
     {
-      "userId": "56c6b3e655570c8653465014",
+      "userId": "user@user.com",
       "destination": "California",
       "startDate": "02/22/2016"
     }
 
   Output
-  success: 201
-  failure: 404
+  Will return unique tripID for routing.
 
 * Modify a trip
 
@@ -46,35 +45,22 @@
 * Signup
   POST /api/users/signup
   {
-    "username": "beachboys",
+    "username": "user@user.com",
     "password": "rollingstone"
   }
 
 * Sign in
   POST /api/users/signin
     {
-      "username": "thebeatles",
+      "username": "user.user.com",
       "password": "rollingstone"
     }
 
   Output
   success: 
     {
-      "cookie": {
-        "cookie": {
-          "originalMaxAge": 300,
-         ...
-        }
-      },
-      "found": [
-        {
-          "_id": "56c6e5c98918df7658931588",
-         ...
-        },
-        {
-          ...
-        }
-      ]
+      token: token
+      userid: email address of user
     }
 
 * Logout - Expect redirection to homepage
